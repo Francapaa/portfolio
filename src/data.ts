@@ -104,41 +104,14 @@ export const experienceEs: readonly ExperienceEntry[] = [
   },
 ];
 
-export const projects: readonly ProjectEntry[] = [
-  {
-    name: "PRD2Blog",
-    url: "https://github.com/francapaa/multi-agents-data-ops",
-    description:
-      "Multi-agent AI architecture (Researcher, Writer, Checker, Polisher) that autonomously turns product requirement documents (PRDs) into blog posts. Distributed async task queues with Celery and long-running AI pipelines streamed via SSE.",
-    tech: ["Next.js", "FastAPI", "LangGraph", "Celery", "SSE", "PostgreSQL", "Gemini"],
-  },
-  {
-    name: "rateyourproject.com",
-    url: "https://github.com/francapaa/rateyourproject",
-    description:
-      "Platform that rates software project quality to tell if your projects are solid enough for job applications, via a hexagonal chart. Go backend that analyzes repos, rebuilds structure and detects languages, project patterns, best practices, test coverage, docs and architecture.",
-    tech: ["Next.js", "TypeScript", "Go", "Gin", "PostgreSQL", "Gemini API"],
-  },
-];
-
-export const projectsEs: readonly ProjectEntry[] = [
-  {
-    name: "PRD2Blog",
-    url: "https://github.com/francapaa/multi-agents-data-ops",
-    description:
-      "Arquitectura de IA multiagente (Researcher, Writer, Checker y Polisher) para convertir de forma autónoma documentos de requisitos de producto (PRD) en artículos de blog. Arquitectura distribuida con Celery para colas de tareas asíncronas y pipelines de IA de larga duración mediante SSE.",
-    tech: ["Next.js", "FastAPI", "LangGraph", "Celery", "SSE", "PostgreSQL", "Gemini"],
-  },
-  {
-    name: "rateyourproject.com",
-    url: "https://github.com/francapaa/rateyourproject",
-    description:
-      "Plataforma que evalúa la calidad de proyectos de software para determinar si son lo suficientemente sólidos para postulaciones laborales, mediante un gráfico hexagonal. Backend en Go que analiza repositorios, reconstruye su estructura e identifica lenguajes, patrones, mejores prácticas, cobertura de pruebas, documentación y arquitectura.",
-    tech: ["Next.js", "TypeScript", "Go", "Gin", "PostgreSQL", "Gemini API"],
-  },
-];
-
 export const currentProjects: readonly ProjectEntry[] = [
+  {
+    name: "Looped Inference Research",
+    url: "https://github.com/francapaa/looped-inference-research",
+    description:
+      "I’m building a reproducible evaluation pipeline for Ouro-1.4B to test whether loop-wise contrastive decoding, KV-cache vector quantization, and adaptive early exit can reduce inference compute and memory while preserving output quality without retraining the model.",
+    tech: ["Ouro-1.4B", "LoopCD", "LoopVQ", "Adaptive Early Exit"],
+  },
   {
     name: "FactoryMark",
     url: "https://github.com/francapaa/factoryMark",
@@ -153,9 +126,30 @@ export const currentProjects: readonly ProjectEntry[] = [
       "A Transformer-based LLM inference engine from scratch in modern C++, with custom tensors, optimized matrix multiplication, attention, RoPE, KV Cache, scheduling, and an HTTP server.",
     tech: ["C++", "LLM Inference", "KV Cache", "RoPE", "Multithreading"],
   },
+  {
+    name: "tumercado",
+    url: "https://tumercadoapp.com",
+    description:
+      "Designed the architecture and built the reseller system for Damiano Bazar. Resellers launch a branded storefront, choose products from Damiano’s live inventory, and set their own prices without buying stock upfront. Buyers pay through Mercado Pago, Damiano fulfills orders, and resellers track sales, margins, and shipments from their dashboard.",
+    tech: ["Mercado Pago", "Contabilium", "ARCA", "Correo Argentino"],
+  },
+  {
+    name: "rateyourproject.com",
+    url: "https://github.com/francapaa/rateyourproject",
+    description:
+      "Platform that rates software project quality to tell if your projects are solid enough for job applications, via a hexagonal chart. Go backend that analyzes repos, rebuilds structure and detects languages, project patterns, best practices, test coverage, docs and architecture.",
+    tech: ["Next.js", "TypeScript", "Go", "Gin", "PostgreSQL", "Gemini API"],
+  },
 ];
 
 export const currentProjectsEs: readonly ProjectEntry[] = [
+  {
+    name: "Looped Inference Research",
+    url: "https://github.com/francapaa/looped-inference-research",
+    description:
+      "Estoy preparando una evaluación reproducible sobre Ouro-1.4B para medir si la decodificación contrastiva por iteración, la cuantización vectorial de la caché KV y la salida temprana adaptativa permiten reducir el cómputo y la memoria durante la inferencia sin perder calidad ni reentrenar el modelo.",
+    tech: ["Ouro-1.4B", "LoopCD", "LoopVQ", "Adaptive Early Exit"],
+  },
   {
     name: "FactoryMark",
     url: "https://github.com/francapaa/factoryMark",
@@ -169,6 +163,20 @@ export const currentProjectsEs: readonly ProjectEntry[] = [
     description:
       "Servidor de inferencia de Transformers desde cero en C++ moderno, con tensores propios, multiplicación matricial optimizada, atención, RoPE, KV Cache, scheduling y servidor HTTP.",
     tech: ["C++", "LLM Inference", "KV Cache", "Multi-Head Attention", "RoPE", "HTTP Server", "Multithreading"],
+  },
+  {
+    name: "tumercado",
+    url: "https://tumercadoapp.com",
+    description:
+      "Diseñé la arquitectura y desarrollé el sistema de reventa de Damiano Bazar. Cada revendedor arma una tienda con su marca, elige productos del stock real de Damiano y fija sus precios sin comprar mercadería por adelantado. Los compradores pagan con Mercado Pago, Damiano prepara y despacha los pedidos, y los revendedores siguen sus ventas, márgenes y envíos desde el panel.",
+    tech: ["Mercado Pago", "Contabilium", "ARCA", "Correo Argentino"],
+  },
+  {
+    name: "rateyourproject.com",
+    url: "https://github.com/francapaa/rateyourproject",
+    description:
+      "Plataforma que evalúa la calidad de proyectos de software para determinar si son lo suficientemente sólidos para postulaciones laborales, mediante un gráfico hexagonal. Backend en Go que analiza repositorios, reconstruye su estructura e identifica lenguajes, patrones, mejores prácticas, cobertura de pruebas, documentación y arquitectura.",
+    tech: ["Next.js", "TypeScript", "Go", "Gin", "PostgreSQL", "Gemini API"],
   },
 ];
 
@@ -285,7 +293,7 @@ export const copy = {
     loading: "Cargando escena",
     nav: ["Sobre mí", "Experiencia", "Proyectos", "Servicios", "Contacto"],
     eyebrow: "INGENIERO DE SOFTWARE · AI ENGINEER",
-    headline: ["Francisco", "Caparruva."],
+    headline: ["Francisco", "Caparruva"],
     intro:
       "Desarrollador de software freelance desde los 18. Construyo plataformas, integraciones y productos con IA que funcionan en producción.",
     cta: "Ver experiencia",
@@ -300,11 +308,6 @@ export const copy = {
     details: "Ver detalles",
     hide: "Cerrar detalles",
     responsibilities: "Responsabilidades",
-    projectsTitle: "Proyectos",
-    projectsAccent: "que construí.",
-    projectsIntro:
-      "",
-    featuredLabel: "Destacados",
     currentLabel: "En desarrollo",
     servicesTitle: "Servicios",
     contactTitle: ["¿Tenés un proyecto", "en mente?"],
@@ -328,7 +331,7 @@ export const copy = {
     loading: "Loading scene",
     nav: ["About", "Experience", "Projects", "Services", "Contact"],
     eyebrow: "SOFTWARE ENGINEER · AI ENGINEER",
-    headline: ["Francisco", "Caparruva."],
+    headline: ["Francisco", "Caparruva"],
     intro:
       "Freelance software engineer since 18. I build platforms, integrations and AI products that run in production.",
     cta: "See experience",
@@ -343,11 +346,6 @@ export const copy = {
     details: "View details",
     hide: "Close details",
     responsibilities: "Responsibilities",
-    projectsTitle: "Projects",
-    projectsAccent: "I've built.",
-    projectsIntro:
-      "My own tools and systems that I designed, built and shipped to production.",
-    featuredLabel: "Featured",
     currentLabel: "In progress",
     servicesTitle: "Services",
     contactTitle: ["Have a project", "in mind?"],

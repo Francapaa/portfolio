@@ -70,7 +70,9 @@ export default function App() {
 
   useEffect(() => {
     const element = cover.current;
-    if (!element || paused) return;
+    if (!element || paused || CSS.supports("(animation-timeline: scroll(root block)) and (animation-range: 0px 25svh)")) {
+      return;
+    }
 
     let frame: number | null = null;
     const update = () => {
@@ -119,13 +121,17 @@ export default function App() {
       <main id="main">
         <section id="top" className="cover" ref={cover}>
           <div className="cover-screen">
-            <h1 className="cover-name" aria-label={profile.name}>
-              {coverName}
-            </h1>
+            <div className="cover-identity">
+              <h1 className="cover-name" aria-label={profile.name}>
+                {coverName}
+              </h1>
+              <p className="cover-subtitle">{t.subtitle}</p>
+            </div>
             <div className="cover-light" aria-hidden="true">
               <div className="cover-beams" />
-              <div className="cover-name">
-                {coverName}
+              <div className="cover-identity">
+                <div className="cover-name">{coverName}</div>
+                <p className="cover-subtitle">{t.subtitle}</p>
               </div>
             </div>
             <div className="language-switch" role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
@@ -173,7 +179,6 @@ export default function App() {
               </div>
             </div>
             <div className="about-body">
-              <p className="eyebrow">{t.eyebrow}</p>
               <p className="about-lead">{t.intro}</p>
               {about[lang]
                 .split("\n\n")

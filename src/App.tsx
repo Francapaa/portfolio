@@ -35,7 +35,7 @@ function readStored<T>(key: string, fallback: T): T {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() =>
-    readStored<Language>("orbfolio-language", "es") === "en" ? "en" : "es",
+    readStored<Language>("orbfolio-language", "en") === "es" ? "es" : "en",
   );
   const [userPaused, setUserPaused] = useState(false);
   const [reduced, setReduced] = useState(
@@ -50,6 +50,15 @@ export default function App() {
   const educationEntries = lang === "es" ? educationEs : education;
   const serviceData = services[lang];
 
+  function selectLanguage(language: Language) {
+    setLang(language);
+    try {
+      localStorage.setItem("orbfolio-language", JSON.stringify(language));
+    } catch {
+      /* Storage is optional. */
+    }
+  }
+
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(query.matches);
@@ -61,11 +70,6 @@ export default function App() {
     document.documentElement.lang = lang;
     document.documentElement.dataset.motion = paused ? "reduced" : "full";
     document.title = `${profile.name} — Software Engineer`;
-    try {
-      localStorage.setItem("orbfolio-language", JSON.stringify(lang));
-    } catch {
-      /* Storage is optional. */
-    }
   }, [lang, paused]);
 
   useEffect(() => {
@@ -135,8 +139,8 @@ export default function App() {
               </div>
             </div>
             <div className="language-switch" role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
-              <button aria-pressed={lang === "es"} onClick={() => setLang("es")}>ES</button>
-              <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+              <button aria-pressed={lang === "en"} onClick={() => selectLanguage("en")}>EN</button>
+              <button aria-pressed={lang === "es"} onClick={() => selectLanguage("es")}>ES</button>
             </div>
           </div>
         </section>

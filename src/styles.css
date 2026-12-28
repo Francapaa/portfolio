@@ -1,7 +1,8 @@
 @font-face {
-  font-family: "Junicode";
-  src: url("/fonts/junicode-roman.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans-extralight.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200;
   font-display: swap;
 }
 
@@ -99,7 +100,11 @@ svg { flex-shrink: 0; vertical-align: middle; }
   text-align: center;
 }
 .cover-name {
-  font: 400 clamp(38px, min(16vw, 23svh), 210px)/.86 "Junicode", Georgia, serif;
+  font-family: "Work Sans", system-ui, sans-serif;
+  font-size: clamp(34px, min(15vw, 22svh), 210px);
+  font-style: normal;
+  font-weight: 200;
+  line-height: .96;
   letter-spacing: -.035em;
 }
 .cover-subtitle {

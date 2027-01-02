@@ -3,6 +3,7 @@ export type Language = "es" | "en";
 export interface ExperienceEntry {
   role: string;
   company: string;
+  url?: string;
   location?: string;
   period: string;
   bullets: readonly string[];
@@ -23,6 +24,17 @@ export interface EducationEntry {
 }
 
 export const experience: readonly ExperienceEntry[] = [
+  {
+    role: "CTO",
+    company: "tumercado",
+    url: "https://tumercadoapp.com",
+    period: "Present",
+    bullets: [
+      "I lead engineering for Damiano Bazar’s resale platform, which lets sellers launch a branded online store, choose products from live inventory, and set their own prices without buying stock upfront.",
+      "Sellers collect payments through Mercado Pago and track orders, margins, and shipments in their dashboard. Damiano Bazar prepares orders and ships them through Correo Argentino.",
+      "The platform includes an MCP integration that lets sellers query sales, revenue, and average order value from an AI assistant.",
+    ],
+  },
   {
     role: "Product Engineer",
     company: "",
@@ -64,6 +76,17 @@ export const experience: readonly ExperienceEntry[] = [
 ];
 
 export const experienceEs: readonly ExperienceEntry[] = [
+  {
+    role: "CTO",
+    company: "tumercado",
+    url: "https://tumercadoapp.com",
+    period: "Presente",
+    bullets: [
+      "Lidero el desarrollo de la plataforma de reventa de Damiano Bazar. Cada revendedor puede crear una tienda con su marca, elegir productos del stock disponible y fijar sus precios sin comprar mercadería por adelantado.",
+      "Los revendedores cobran con Mercado Pago y siguen sus pedidos, márgenes y envíos desde el panel. Damiano Bazar prepara y despacha los pedidos mediante Correo Argentino.",
+      "La plataforma incluye una integración MCP para consultar ventas, facturación y ticket promedio desde un asistente de IA.",
+    ],
+  },
   {
     role: "Product Engineer",
     company: "",
@@ -127,13 +150,6 @@ export const currentProjects: readonly ProjectEntry[] = [
     tech: ["C++", "LLM Inference", "KV Cache", "RoPE", "Multithreading"],
   },
   {
-    name: "tumercado",
-    url: "https://tumercadoapp.com",
-    description:
-      "Designed the architecture and built the reseller system for Damiano Bazar. Resellers launch a branded storefront, choose products from Damiano’s live inventory, and set their own prices without buying stock upfront. Buyers pay through Mercado Pago, Damiano fulfills orders, and resellers track sales, margins, and shipments from their dashboard.",
-    tech: ["Mercado Pago", "Contabilium", "ARCA", "Correo Argentino"],
-  },
-  {
     name: "rateyourproject.com",
     url: "https://github.com/francapaa/rateyourproject",
     description:
@@ -163,13 +179,6 @@ export const currentProjectsEs: readonly ProjectEntry[] = [
     description:
       "Servidor de inferencia de Transformers desde cero en C++ moderno, con tensores propios, multiplicación matricial optimizada, atención, RoPE, KV Cache, scheduling y servidor HTTP.",
     tech: ["C++", "LLM Inference", "KV Cache", "Multi-Head Attention", "RoPE", "HTTP Server", "Multithreading"],
-  },
-  {
-    name: "tumercado",
-    url: "https://tumercadoapp.com",
-    description:
-      "Diseñé la arquitectura y desarrollé el sistema de reventa de Damiano Bazar. Cada revendedor arma una tienda con su marca, elige productos del stock real de Damiano y fija sus precios sin comprar mercadería por adelantado. Los compradores pagan con Mercado Pago, Damiano prepara y despacha los pedidos, y los revendedores siguen sus ventas, márgenes y envíos desde el panel.",
-    tech: ["Mercado Pago", "Contabilium", "ARCA", "Correo Argentino"],
   },
   {
     name: "rateyourproject.com",

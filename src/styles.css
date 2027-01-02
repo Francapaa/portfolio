@@ -197,7 +197,7 @@ html[data-motion="full"] .cover-beams::after {
   margin-inline: auto;
 }
 .section { padding-block: clamp(62px, 10vw, 140px); border-bottom: 1px solid var(--rule); }
-.now-section { padding-top: clamp(56px, 8vw, 104px); }
+.experience-section { padding-top: clamp(56px, 8vw, 104px); }
 .section h2 {
   font-size: clamp(38px, 7.4vw, 100px);
   font-weight: 550;
@@ -280,6 +280,7 @@ html[data-motion="full"] .cover-beams::after {
 }
 .experience-identity { display: grid; gap: 5px; }
 .experience-role, .experience-period, .detail-company { color: var(--secondary); font-size: 13px; line-height: 1.5; }
+a.detail-company:hover { text-decoration: underline; text-underline-offset: 4px; }
 .role-divider { margin-inline: 7px; }
 .expand-icon svg { width: 18px; transition: transform 260ms var(--ease); }
 .is-open .expand-icon svg { transform: rotate(45deg); }

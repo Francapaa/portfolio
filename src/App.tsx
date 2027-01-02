@@ -121,7 +121,7 @@ export default function App() {
   return (
     <div className="portfolio">
       <div className="cover-beams page-beams" aria-hidden="true" />
-      <a className="skip-link" href="#now">{t.skip}</a>
+      <a className="skip-link" href="#experience">{t.skip}</a>
       <main id="main">
         <section id="top" className="cover" ref={cover}>
           <div className="cover-screen">
@@ -145,7 +145,82 @@ export default function App() {
           </div>
         </section>
 
-        <section id="now" className="section now-section" tabIndex={-1}>
+        <section id="experience" className="section experience-section" tabIndex={-1}>
+          <div className="section-heading">
+            <h2>
+              {t.expTitle}
+              {t.expAccent && <span className="muted-heading">{t.expAccent}</span>}
+            </h2>
+            {t.expIntro && <p>{t.expIntro}</p>}
+          </div>
+          <div className="experience-list">
+            {entries.map((entry, index) => {
+              const isOpen = expanded === index;
+              return (
+                <article
+                  className={`experience-item ${isOpen ? "is-open" : ""}`}
+                  key={index}
+                >
+                  <button
+                    className="experience-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={`experience-detail-${index}`}
+                    onClick={() => setExpanded(isOpen ? null : index)}
+                  >
+                    <span className="experience-identity">
+                      <span className="experience-company">
+                        {entry.company
+                          ? entry.company.split("—")[0].trim()
+                          : entry.role}
+                      </span>
+                      <span className="experience-role">
+                        {entry.role}
+                        <span className="role-divider">/</span>
+                        {entry.location ?? "Freelance · Argentina"}
+                      </span>
+                    </span>
+                    <span className="experience-period">{entry.period}</span>
+                    <span
+                      className="expand-icon"
+                      aria-label={isOpen ? t.hide : t.details}
+                    >
+                      <Plus size={22} />
+                    </span>
+                  </button>
+                  <div
+                    id={`experience-detail-${index}`}
+                    className="experience-expand"
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                  >
+                    <div className="experience-detail-inner">
+                      <div className="detail-side">
+                        <span className="eyebrow">{t.responsibilities}</span>
+                        {entry.url ? (
+                          <a className="detail-company" href={entry.url} target="_blank" rel="noopener noreferrer">
+                            {entry.company} <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span className="detail-company">{entry.company || entry.location}</span>
+                        )}
+                      </div>
+                      <div className="experience-bullets">
+                        {entry.bullets.map((bullet) => (
+                          <p key={bullet}>
+                            <span className="bullet-line" />
+                            {bullet}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="now" className="section">
           <div className="section-heading">
             <h2 id="projects">{t.currentLabel}</h2>
           </div>
@@ -208,77 +283,6 @@ export default function App() {
                 <a href="#projects">{t.secondary} <ArrowRight size={15} /></a>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section id="experience" className="section experience-section">
-          <div className="section-heading">
-            <h2>
-              {t.expTitle}
-              {t.expAccent && <span className="muted-heading">{t.expAccent}</span>}
-            </h2>
-            {t.expIntro && <p>{t.expIntro}</p>}
-          </div>
-          <div className="experience-list">
-            {entries.map((entry, index) => {
-              const isOpen = expanded === index;
-              return (
-                <article
-                  className={`experience-item ${isOpen ? "is-open" : ""}`}
-                  key={index}
-                >
-                  <button
-                    className="experience-trigger"
-                    aria-expanded={isOpen}
-                    aria-controls={`experience-detail-${index}`}
-                    onClick={() => setExpanded(isOpen ? null : index)}
-                  >
-                    <span className="experience-identity">
-                      <span className="experience-company">
-                        {entry.company
-                          ? entry.company.split("—")[0].trim()
-                          : entry.role}
-                      </span>
-                      <span className="experience-role">
-                        {entry.role}
-                        <span className="role-divider">/</span>
-                        {entry.location ?? "Freelance · Argentina"}
-                      </span>
-                    </span>
-                    <span className="experience-period">{entry.period}</span>
-                    <span
-                      className="expand-icon"
-                      aria-label={isOpen ? t.hide : t.details}
-                    >
-                      <Plus size={22} />
-                    </span>
-                  </button>
-                  <div
-                    id={`experience-detail-${index}`}
-                    className="experience-expand"
-                    aria-hidden={!isOpen}
-                    inert={!isOpen}
-                  >
-                    <div className="experience-detail-inner">
-                      <div className="detail-side">
-                        <span className="eyebrow">{t.responsibilities}</span>
-                        <span className="detail-company">
-                          {entry.company || entry.location}
-                        </span>
-                      </div>
-                      <div className="experience-bullets">
-                        {entry.bullets.map((bullet) => (
-                          <p key={bullet}>
-                            <span className="bullet-line" />
-                            {bullet}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         </section>
 
